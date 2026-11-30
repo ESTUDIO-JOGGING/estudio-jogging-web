@@ -11,7 +11,7 @@
 /* ─── Título ───────────────────────────────────────────────────────────── */
 .motion-card__heading {
     max-width: 900px;
-    margin: 0 auto 60px;
+    margin: 0 auto 20px;
     position: relative;
 }
 
@@ -56,7 +56,7 @@
     width: 100%;
     max-width: 1100px;
     height: 550px;
-    margin: 40px auto 100px; /* aire para las dos nubes grandes de abajo */
+    margin: -60px auto 100px; /* arriba negativo: las fotos no llenan los 550px y quedaba mucho aire bajo el título; abajo, aire para las nubes */
 }
 
 /* nube grande detrás de las fotos */
@@ -117,8 +117,8 @@
 
 .motion-card__card {
     position: relative;
-    width: 17vw;
-    height: 22vw;
+    width: 15vw; /* 5 fotos: un poco más chicas que con 4 */
+    height: 19.5vw;
     border-radius: 0.375rem;
     overflow: clip;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
@@ -139,18 +139,18 @@
     object-fit: cover;
 }
 
+/* fotos un poco separadas: apenas se tocan (margin negativo chico) */
 /* foto 1: a la izquierda, inclinada */
 .motion-card__card--1 {
     transform: rotate(-6deg);
-    margin-right: -2vw;
+    margin-right: -0.5vw;
     z-index: 1;
 }
 
 /* foto 2 */
 .motion-card__card--2 {
     transform: rotate(6deg);
-    margin-right: -2vw;
-    left: -2rem;
+    margin-right: -0.5vw;
     bottom: -3rem;
     z-index: 2;
 }
@@ -158,18 +158,23 @@
 /* foto 3 */
 .motion-card__card--3 {
     transform: rotate(-6deg);
-    margin-right: -2vw;
-    left: -3rem;
+    margin-right: -0.5vw;
     z-index: 3;
 }
 
-/* foto 4: a la derecha, inclinada */
+/* foto 4 */
 .motion-card__card--4 {
     transform: rotate(4deg);
-    margin-right: -2vw;
+    margin-right: -0.5vw;
     z-index: 4;
     bottom: -2rem;
-    left: -3.5rem;
+}
+
+/* foto 5: la última, a la derecha */
+.motion-card__card--5 {
+    transform: rotate(-4deg);
+    z-index: 5;
+    bottom: 1rem;
 }
 
 /* Etiqueta dentro de cada foto: solo en celular (ver media query) */
@@ -209,26 +214,27 @@
     color: var(--color-dark);
 }
 
-/* cartelito rosa, centro-izquierda */
+/* Cartelitos un poco adentro de cada foto, sin tapar las caras. Las fotos miden en vw y están
+   centradas, así que los cartelitos se ubican desde el centro en vw y acompañan a cualquier ancho. */
+/* rosa: arriba de la foto 2 */
 .motion-card__floating-label--pink {
     background-color: var(--rosa);
-    top: 31%;
-    left: 30%;
+    top: calc(50% - 5.8vw);
+    left: calc(50% - 12.5vw);
 }
 
-/* cartelito naranja, abajo */
+/* naranja: abajo de la foto 3 */
 .motion-card__floating-label--orange {
     background-color: var(--naranja);
-    top: 69%;
-    left: 48%;
+    top: calc(50% + 8.8vw);
+    left: 50%;
 }
 
-
-/* cartelito rojo, arriba a la derecha */
+/* rojo: arriba de la foto 5 */
 .motion-card__floating-label--red {
     background-color: var(--rojo);
-    top: 46%;
-    left: 89%;
+    top: calc(50% - 8.6vw);
+    left: calc(50% + 27vw);
 }
 
 /* ─── Texto de cierre ──────────────────────────────────────────────────── */
@@ -270,7 +276,7 @@
     }
     .motion-card__cards::-webkit-scrollbar { display: none; }
     .motion-card__card,
-    .motion-card__card--1, .motion-card__card--2, .motion-card__card--3, .motion-card__card--4 {
+    .motion-card__card--1, .motion-card__card--2, .motion-card__card--3, .motion-card__card--4, .motion-card__card--5 {
         width: 68vw;
         height: 86vw;
         margin: 0;

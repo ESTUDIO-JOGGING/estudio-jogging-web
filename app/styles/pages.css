@@ -179,10 +179,6 @@
 }
 
 /* ─── Servicios ─── */
-.hover-list {
-    position: relative;
-}
-
 .service-list {
     list-style: none;
 }
@@ -220,27 +216,6 @@
 .service-row__text {
     font-size: clamp(1rem, 1.25vw, 1.15rem);
     line-height: 1.5;
-}
-
-.hover-preview {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 260px;
-    aspect-ratio: 4 / 5;
-    margin: -160px 0 0 -130px;
-    border-radius: 18px;
-    overflow: hidden;
-    pointer-events: none;
-    opacity: 0;
-    transform: scale(0.6);
-    z-index: 5;
-}
-
-.hover-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 /* Pasos */
@@ -285,16 +260,18 @@
     overflow: hidden;
 }
 
+/* tira más ancha que la pantalla: se desliza con el scroll hasta que la última foto llega al margen (InnerFx, data-drift) */
 .photo-strip__track {
     display: flex;
-    gap: 28px;
+    gap: 24px;
     width: max-content;
-    padding-left: 6vw;
+    padding: 0 4vw;
 }
+.photo-card img { pointer-events: none; } /* que el navegador no arrastre la imagen suelta */
 
 .photo-card {
     position: relative;
-    width: clamp(260px, 30vw, 440px);
+    width: clamp(260px, 24vw, 460px);
     aspect-ratio: 4 / 5;
     border-radius: 22px;
     overflow: visible;
@@ -324,18 +301,6 @@
     }
     .photo-strip__track::-webkit-scrollbar { display: none; }
     .photo-card { width: 72vw; scroll-snap-align: center; }
-}
-
-.photo-card__tag {
-    position: absolute;
-    top: 18px;
-    left: -12px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 0.95rem;
-    transform: rotate(-4deg);
-    white-space: nowrap;
 }
 
 .badge-rojo { background: var(--rojo); color: var(--blanco-hueso); }
@@ -747,7 +712,6 @@
     .find-grid { grid-template-columns: repeat(2, 1fr); }
     .service-row { grid-template-columns: 70px 1fr; }
     .service-row > div { grid-column: 2; }
-    .hover-preview { display: none; }
 }
 
 @media (max-width: 768px) {
@@ -1127,7 +1091,7 @@ body:has(.case) { background-color: #efece2; }
 /* ─── Hero "mesa desordenada" (Nosotros, components/ClutterHero.jsx) ─── */
 .clutter {
     position: relative;
-    background: var(--rosa);
+    background: var(--rosa) url("/assets/clutter/fondo.webp") center / cover no-repeat; /* fondo de Windows */
     color: var(--color-dark);
     border-radius: 0 0 48px 48px;
     overflow: hidden;
@@ -1180,6 +1144,72 @@ body:has(.case) { background-color: #efece2; }
 
 .clutter__item img { width: 100%; height: 100%; object-fit: contain; }
 
+/* Pantaloncito caminando como en el video: una tira con las 2 poses que salta de una a otra */
+.clutter__item[data-id="passport"] { display: flex; align-items: center; }
+.clutter__pantalon {
+    width: 100%;
+    aspect-ratio: 572 / 474; /* una pose */
+    background: url("/assets/clutter/pantalon.webp?v=3") 0 0 / 200% 100% no-repeat;
+    image-rendering: pixelated;
+    animation: clutter-paso 0.48s steps(2) infinite;
+}
+@keyframes clutter-paso { to { background-position-x: 200%; } }
+@media (prefers-reduced-motion: reduce) { .clutter__pantalon { animation: none; } }
+
+/* Bloc de notas Windows (en lugar del papel), centrado en su caja cuadrada */
+.clutter__item[data-id="paper"] { display: flex; align-items: center; }
+.notepad {
+    width: 100%;
+    background: #d4d0c8;
+    padding: 3px;
+    box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf, 0 8px 24px rgba(0, 0, 0, 0.2);
+    font: 13px Tahoma, 'Segoe UI', sans-serif;
+    color: #000;
+}
+.notepad__bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 3px 3px 6px;
+    background: linear-gradient(90deg, #0a246a, #a6caf0);
+    color: #fff;
+    font-weight: 700;
+}
+.notepad__bar span { flex: 1; white-space: nowrap; overflow: hidden; }
+.notepad__bar i {
+    width: 16px;
+    height: 14px;
+    display: grid;
+    place-items: center;
+    background: #d4d0c8;
+    color: #000;
+    font: 700 10px/1 Tahoma, sans-serif;
+    font-style: normal;
+    box-shadow: inset -1px -1px #404040, inset 1px 1px #fff;
+}
+.notepad__menu { display: flex; gap: 12px; padding: 3px 6px; }
+.notepad__body {
+    display: flex;
+    height: 170px;
+    background: #fff;
+    box-shadow: inset 1px 1px #808080, inset 2px 2px #404040, inset -1px -1px #fff;
+}
+.notepad__body pre {
+    flex: 1;
+    margin: 0;
+    padding: 8px 10px;
+    font: 15px/1.5 'Lucida Console', 'Courier New', monospace;
+    white-space: pre-wrap;
+}
+.notepad__caret { font-weight: 400; animation: notepad-caret 1s steps(1) infinite; }
+@keyframes notepad-caret { 50% { opacity: 0; } }
+.notepad__scroll {
+    width: 16px;
+    margin: 2px;
+    background: repeating-conic-gradient(#d4d0c8 0 25%, #fff 0 50%) 0 0 / 2px 2px; /* trama gris de la barra vacía */
+    box-shadow: inset 0 16px 0 #d4d0c8, inset 0 -16px 0 #d4d0c8;
+}
+
 .clutter__modos {
     position: absolute;
     left: 50%;
@@ -1190,20 +1220,28 @@ body:has(.case) { background-color: #efece2; }
     translate: -50% 0;
 }
 
+/* Botones estilo Windows 2000: gris, biselados; el activo queda "hundido" */
 .clutter__modos button {
-    padding: 10px 20px;
-    border: 2px solid var(--color-dark);
-    border-radius: 999px;
-    background: var(--rosa);
-    color: var(--color-dark);
-    font: 600 0.95rem 'Jogging Sans', sans-serif;
+    min-width: 96px;
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 0;
+    background: #d4d0c8;
+    color: #000;
+    font: 400 0.95rem Tahoma, 'Segoe UI', sans-serif;
     text-transform: capitalize;
+    box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
     cursor: url("/assets/Cursor SVG/cursor-pointer.svg") 12 12, pointer;
-    transition: background 0.3s ease, color 0.3s ease;
 }
 
+.clutter__modos button:hover { outline: 1px dotted #000; outline-offset: -5px; }
+
 .clutter__modos button.is-active,
-.clutter__modos button:hover { background: var(--color-dark); color: var(--rosa); }
+.clutter__modos button:active {
+    background: #c0bcb4;
+    box-shadow: inset 1px 1px #404040, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+    padding: 7px 15px 5px 17px; /* el texto se corre 1px como al apretar */
+}
 
 /* como la demo: en pantallas chicas los objetos quedan atrás, en gris y velados */
 @media (max-width: 1000px) {
@@ -1223,3 +1261,15 @@ body:has(.case) { background-color: #efece2; }
     .clutter__title br { display: none; }
     .clutter__title-a { font-size: 1em; }
 }
+
+/* ─── Contacto: agenda ─── */
+.contacto__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.contacto__agenda {
+    width: 100%;
+    height: 760px;
+    border: 1.5px solid var(--color-dark);
+    border-radius: 24px;
+    background: #fff;
+}
+.contacto__agenda--vacia { display: grid; place-items: center; height: 320px; padding: 32px; text-align: center; background: var(--crema); }
+@media (max-width: 768px) { iframe.contacto__agenda { height: 680px; } }

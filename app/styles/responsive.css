@@ -127,8 +127,6 @@
         text-align: center;
     }
 
-    .footer-note { font-size: 0.78rem; } /* legible en celular (antes 11.5px) */
-    .footer-note__br { display: inline; } /* dos líneas: corta después de "Z:" */
 
     .footer-email {
         font-size: 1.3rem;

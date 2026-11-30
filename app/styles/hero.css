@@ -3,3 +3,6 @@
     padding: 200px 20px 0px;
     text-align: center;
 }
+
+/* "Tu departamento creativo": menos aire arriba (con 200px quedaba mucho espacio vacío) */
+.content-section.motion-cards-wrapper { padding-top: 40px; }

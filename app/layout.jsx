@@ -2,7 +2,7 @@
 import './globals.css';
 
 // dirección pública del sitio (si se conecta un dominio propio, cambiarla acá)
-const SITE_URL = 'https://estudiojogging.netlify.app';
+const SITE_URL = 'https://estudiojogging.com';
 const description = 'Estudio creativo en movimiento: diseño, comunicación y tecnología 3D para marcas que buscan coherencia, estética y ese "no sé qué" editorial.';
 
 export const metadata = {
@@ -17,7 +17,7 @@ export const metadata = {
         description,
         url: SITE_URL,
         siteName: 'Estudio Jogging',
-        images: ['/assets/hero-escritorio.png'],
+        images: ['/assets/og-hero.jpg'],
         locale: 'es_AR',
         type: 'website',
     },
@@ -25,7 +25,7 @@ export const metadata = {
         card: 'summary_large_image',
         title: 'Estudio Jogging',
         description,
-        images: ['/assets/hero-escritorio.png'],
+        images: ['/assets/og-hero.jpg'],
     },
 };
 

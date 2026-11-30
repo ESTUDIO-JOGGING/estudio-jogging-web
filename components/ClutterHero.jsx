@@ -8,9 +8,11 @@ gsap.registerPlugin(Flip);
 // Hero "mesa desordenada": objetos alrededor del título; los botones los reacomodan con Flip.
 // Basado en la demo Creative Clutter (Codegrid): mismos objetos, tamaños (px) y posiciones (% de la mesa).
 const SIZES = {
-    music: 325, appicon: 100, cd: 400, cursor: 125, dialog: 300, folder: 150,
-    lighter: 225, macmini: 250, paper: 375, passport: 250, portrait: 375,
+    music: 325, appicon: 100, cd: 300, cursor: 125, dialog: 300, folder: 140, folder2: 140, folder3: 140, folder4: 140,
+    paper: 375, passport: 250,
 };
+// las carpetas extra usan la misma imagen
+const SRC = { folder2: 'folder', folder3: 'folder', folder4: 'folder' };
 
 // header: posición del texto (center: el punto es su centro); items: [x %, y %, rotación]
 const MODOS = {
@@ -18,27 +20,56 @@ const MODOS = {
         header: { x: 50, y: 47.5, center: true },
         items: {
             music: [-2.5, -2.5, -15], appicon: [20, 15, 5], cd: [72.5, 5, 0], cursor: [72.5, 75, 0],
-            dialog: [80, 60, 15], folder: [90, 50, 5], lighter: [2.5, 45, -10], macmini: [9.5, 55, 15],
-            paper: [5, 15, 10], passport: [-2.5, 65, -35], portrait: [65, 20, -5],
+            dialog: [80, 60, 15], folder: [90, 50, 5],
+            folder2: [64, 22, -10], folder3: [75, 18, 8], folder4: [68, 38, 15],
+            paper: [5, 15, 10], passport: [9.5, 55, -10],
         },
     },
     orden: {
         header: { x: 70, y: 27, center: false }, // más arriba que la demo: nuestro texto es más alto
         items: {
-            music: [76.5, -5, 0], appicon: [64.5, 6, 0], cd: [0, 47.5, 0], cursor: [63.5, 23, 0],
-            dialog: [34.5, 59, 0], folder: [24.5, 33, 0], lighter: [-6, 3.5, 0], macmini: [82.5, 66, 0],
-            paper: [9, -3.5, 0], passport: [60, 65.5, 0], portrait: [36.5, 5.5, 0],
+            music: [70.8, -3.7, 0], appicon: [62, 6, 0], cd: [0, 47.5, 0], cursor: [63.5, 23, 0],
+            dialog: [39, 51, 0],
+            // 4 carpetas en grilla 2x2 (donde estaba el póster)
+            folder: [36.1, 13.2, 0], folder2: [48.6, 13.2, 0], folder3: [36.1, 29.9, 0], folder4: [48.6, 29.9, 0],
+            paper: [0, 5, 0], passport: [74.8, 65.2, 0], // pantalón justo debajo del texto
         },
     },
-    cuaderno: {
+    'montón': { // antes "cuaderno"
         header: { x: 50, y: 47.5, center: true },
         items: {
             music: [45, 0.5, 20], appicon: [65, 70, 25], cd: [27.5, 15, 10], cursor: [75, 35, 0],
-            dialog: [30, 57.5, 10], folder: [25, 40, 10], lighter: [30, 7.5, 30], macmini: [50, 50, -5],
-            paper: [10, 10, -30], passport: [16.5, 50, -20], portrait: [57.5, 20, 10],
+            dialog: [30, 57.5, 10], folder: [25, 40, 10],
+            folder2: [55, 25, -12], folder3: [60, 40, 18], folder4: [40, 62, -6],
+            paper: [10, 10, -30], passport: [16.5, 50, -20],
         },
     },
 };
+
+// Bloc de notas estilo Windows (en lugar del papel): el texto se va escribiendo solo, en loop
+const NOTAS = 'Pensar en grande...\nDiseñar con ganas...\nAnimar todo...\n';
+
+function Notepad() {
+    const [n, setN] = useState(0);
+    useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setN(NOTAS.length); return; }
+        let i = 0, t;
+        const tick = () => {
+            i = i > NOTAS.length ? 0 : i + 1; // al terminar, espera y vuelve a empezar
+            setN(Math.min(i, NOTAS.length));
+            t = setTimeout(tick, i > NOTAS.length ? 2500 : NOTAS[i - 1] === '\n' ? 600 : 75);
+        };
+        t = setTimeout(tick, 800);
+        return () => clearTimeout(t);
+    }, []);
+    return (
+        <div className="notepad" aria-hidden="true">
+            <div className="notepad__bar"><span>Sin título - Bloc de notas</span><i>_</i><i>□</i><i>×</i></div>
+            <div className="notepad__menu"><span>Archivo</span><span>Edición</span><span>Formato</span><span>Ver</span><span>Ayuda</span></div>
+            <div className="notepad__body"><pre>{NOTAS.slice(0, n)}<b className="notepad__caret">|</b></pre><div className="notepad__scroll" /></div>
+        </div>
+    );
+}
 
 export default function ClutterHero({ title, lead }) {
     const deskRef = useRef(null);
@@ -90,7 +121,9 @@ export default function ClutterHero({ title, lead }) {
                 </div>
                 {Object.keys(SIZES).map((id) => (
                     <div key={id} data-id={id} className="clutter__item">
-                        <img src={`/assets/clutter/${id}.webp`} alt="" aria-hidden="true" draggable="false" />
+                        {id === 'paper' ? <Notepad />
+                            : id === 'passport' ? <div className="clutter__pantalon" aria-hidden="true" />
+                            : <img src={`/assets/clutter/${SRC[id] || id}.webp`} alt="" aria-hidden="true" draggable="false" />}
                     </div>
                 ))}
             </div>

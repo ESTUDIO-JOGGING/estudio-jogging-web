@@ -3,7 +3,7 @@
 Sitio web de **Estudio Jogging**, estudio creativo de diseño, comunicación y tecnología 3D.
 Diseño y desarrollo: **Andrea Florentin**.
 
-Publicado en **https://estudiojogging.netlify.app** (cada cambio en `main` se publica solo, vía Netlify).
+Publicado en **https://estudiojogging.com** (cada cambio en `main` se publica solo, vía Netlify).
 
 ---
 

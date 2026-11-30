@@ -121,7 +121,6 @@ export default function Footer() {
                     </div>
                     <div className="footer-contact-group footer-contact-group--right">
                         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="footer-whatsapp">Envianos un Whatsapp</a>
-                        <p className="footer-note">*Somos millennials y de la generación Z:{' '}<br className="footer-note__br" />por favor, no nos llamen.</p>
                     </div>
                 </div>
             </div>

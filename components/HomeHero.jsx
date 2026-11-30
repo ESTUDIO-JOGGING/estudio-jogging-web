@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { preload } from 'react-dom';
 import { WHATSAPP_URL } from '@/lib/data';
 
-// Tamaño real de public/assets/hero-escritorio.png y dónde están las pantallas del monitor,
+// Tamaño del original de la ilustración (el .webp de public/assets es la misma imagen achicada, misma proporción) y dónde están las pantallas del monitor,
 // la notebook y el celular (en fracción de la imagen), medido sobre la ilustración.
 // Sirve para que los botones queden pegados a esas pantallas con object-fit: cover,
 // en cualquier tamaño de ventana.
@@ -40,14 +41,8 @@ export default function HomeHero() {
 
     const [isMuted, setIsMuted] = useState(true);
 
-    // React no siempre aplica `muted` al elemento real después de hidratar, y eso puede
-    // bloquear el autoplay: se setea a mano y se arranca la reproducción acá.
-    useEffect(() => {
-        const audio = audioRef.current;
-        if (!audio) return;
-        audio.muted = true;
-        audio.play().catch(() => { });
-    }, []);
+    // la ilustración del hero es lo primero que se ve: se pide con prioridad alta
+    preload('/assets/hero-escritorio.webp', { as: 'image', fetchPriority: 'high' });
 
     /* ── Burbuja de sonido: sigue al cursor con el mismo resorte que CursorBubble ── */
     useEffect(() => {
@@ -201,7 +196,7 @@ export default function HomeHero() {
                 {/* Fondo: hoy es la ilustración (poster). Para un video, agregar src con el .mp4 de public/ */}
                 <video
                     ref={videoRef}
-                    poster="/assets/hero-escritorio.png"
+                    poster="/assets/hero-escritorio.webp"
                     autoPlay
                     loop
                     muted
@@ -210,14 +205,8 @@ export default function HomeHero() {
                     style={{ objectFit: 'cover', backgroundColor: '#111' }}
                 />
 
-                {/* música de fondo: se silencia y activa junto con el sonido del hero */}
-                <audio
-                    ref={audioRef}
-                    src="/musica-hero.mp3"
-                    autoPlay
-                    loop
-                    muted
-                />
+                {/* música de fondo (4,7 MB): no se descarga hasta que se activa el sonido (toggleMute le da play) */}
+                <audio ref={audioRef} src="/musica-hero.mp3" preload="none" loop muted />
 
                 {/* Gradient fade */}
                 <div className="home-hero__fade" />
@@ -234,7 +223,7 @@ export default function HomeHero() {
 
                 <a
                     ref={laptopContactRef}
-                    href="#contacto"
+                    href="/contacto"
                     className="home-hero__laptop-contact"
                     onClick={(e) => e.stopPropagation()}
                 >

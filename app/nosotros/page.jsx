@@ -10,10 +10,11 @@ export const metadata = {
 };
 
 const FOTOS = [
-    { src: '/assets/Equipo/equipo-1.jpg', tag: '404: aburrimiento not found', color: 'rosa' },
-    { src: '/assets/Equipo/nosotros-3.jpg', tag: 'creatividad > algoritmo', color: 'naranja' },
-    { src: '/assets/Equipo/nosotros-5.jpg', tag: 'renderizando ideas locas...', color: 'rojo' },
-    { src: '/assets/Equipo/nosotros-6.jpg', tag: 'sin filtros', color: 'azul' },
+    '/assets/Equipo/equipo-1.jpg',
+    '/assets/Equipo/nosotros-3.jpg',
+    '/assets/Equipo/equipo-5.jpg',
+    '/assets/Equipo/equipo-6.jpg',
+    '/assets/Equipo/equipo-7.jpg',
 ];
 
 // "En Estudio Jogging vas a encontrar..." partido en tarjetas.
@@ -43,11 +44,10 @@ export default function Nosotros() {
             )}
 
             <section className="photo-strip" aria-label="El equipo">
-                <div className="photo-strip__track" data-drift="-18">
-                    {FOTOS.map((f, i) => (
-                        <figure key={f.src} className={`photo-card photo-card--${i % 2 ? 'b' : 'a'}`}>
-                            <img src={f.src} alt="Equipo de Estudio Jogging" loading="lazy" />
-                            <figcaption className={`photo-card__tag badge-${f.color}`}>{f.tag}</figcaption>
+                <div className="photo-strip__track" data-drift>
+                    {FOTOS.map((src, i) => (
+                        <figure key={src} className={`photo-card photo-card--${i % 2 ? 'b' : 'a'}`}>
+                            <img src={src} alt="Equipo de Estudio Jogging" loading="lazy" />
                         </figure>
                     ))}
                 </div>

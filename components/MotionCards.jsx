@@ -184,7 +184,7 @@ export default function MotionCards() {
                         <span className="motion-card__tag motion-card__floating-label--orange">creatividad &gt; algoritmo</span>
                         <div className="motion-card__card-image">
                             <img
-                                src="/assets/Equipo/equipo-3.jpg"
+                                src="/assets/Equipo/equipo-5.jpg"
                                 loading="lazy"
                                 width={1000}
                                 height={1000}
@@ -198,7 +198,19 @@ export default function MotionCards() {
                         <span className="motion-card__tag motion-card__floating-label--red">renderizando ideas locas…</span>
                         <div className="motion-card__card-image">
                             <img
-                                src="/assets/Equipo/equipo-4.jpg"
+                                src="/assets/Equipo/equipo-6.jpg"
+                                loading="lazy"
+                                width={1000}
+                                height={1000}
+                                alt=""
+                                className="cover-image"
+                            />
+                        </div>
+                    </div>
+                    <div className="motion-card__card motion-card__card--5">
+                        <div className="motion-card__card-image">
+                            <img
+                                src="/assets/Equipo/equipo-7.jpg"
                                 loading="lazy"
                                 width={1000}
                                 height={1000}

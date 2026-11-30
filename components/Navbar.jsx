@@ -266,7 +266,7 @@ export default function Navbar() {
                                         <h4 className="nav-menu-title">¿qué podemos hacer por tu marca?</h4>
                                     </div>
                                 </a>
-                                <a href="#contacto" className="nav-menu-item">
+                                <a href="/contacto" className="nav-menu-item">
                                     <div className="nav-menu-item__text">
                                         <span className="nav-menu-badge badge-crema">Contacto</span>
                                         <h4 className="nav-menu-title">¿empezamos algo juntos?</h4>

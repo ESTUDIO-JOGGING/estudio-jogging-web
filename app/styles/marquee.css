@@ -7,6 +7,8 @@
     align-items: center;
     gap: 60px;
     min-height: 100vh;
+    /* el título arranca en la misma columna que el resto de las secciones (.wrap) */
+    padding-left: calc(max(0px, (100vw - 1320px) / 2) + clamp(40px, calc(230px - (100vw - 1320px) / 2), 230px));
 }
 
 /* ─── Izquierda ─────────────────────────────────────────────────────────── */
@@ -14,7 +16,7 @@
     flex: 1;
     position: relative;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     max-width: 600px;
 }
