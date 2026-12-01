@@ -95,30 +95,13 @@
 .pill-btn--ghost { border: 2px solid currentColor; }
 .pill-btn--dark { background: var(--color-dark); color: var(--blanco-hueso); text-decoration: none; cursor: url("/assets/Cursor SVG/cursor-pointer.svg") 12 12, pointer; }
 
-/* ─── Hero de color ─── */
-.inner-hero {
-    position: relative;
-    min-height: 92vh;
-    display: flex;
-    align-items: flex-end;
-    padding: 180px 0 110px;
-    border-radius: 0 0 48px 48px;
-    overflow: hidden;
-    isolation: isolate;
-}
 
+/* ─── Colores de banda (cabecera de cada proyecto y "siguiente proyecto") ─── */
 .inner-hero--azul { background: var(--azul); color: var(--blanco-hueso); }
 .inner-hero--rosa { background: var(--rosa); color: var(--color-dark); }
 .inner-hero--naranja { background: var(--naranja); color: var(--color-dark); }
 .inner-hero--crema { background: var(--crema); color: var(--color-dark); }
 .inner-hero--rojo { background: var(--rojo); color: var(--blanco-hueso); }
-
-/* .wrap: misma columna y margen que el resto (el título no pasa por debajo del logo) */
-.inner-hero__content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-}
 
 .inner-hero__title {
     font-family: 'Nikkei Journal', serif;
@@ -133,14 +116,6 @@
     font-weight: 300;
 }
 
-/* ancho pensado para 2 líneas en desktop; en pantallas chicas fluye */
-.inner-hero__lead {
-    margin-top: 36px;
-    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
-    line-height: 1.35;
-    max-width: 62ch;
-}
-
 /* ─── Paneles ─── */
 .panel {
     position: relative;
@@ -148,8 +123,9 @@
     margin: 24px 16px;
 }
 
-.panel--cream { background: #efece2; padding: 140px 0; overflow: hidden; }
 .panel--crema { background: var(--crema); }
+/* misión de Nosotros: rosa, el color de Nosotros en el menú */
+.panel--rosa { background: var(--rosa); padding: 140px 0; overflow: hidden; }
 
 /* Manifiesto: palabras que se encienden */
 .manifesto {
@@ -717,10 +693,9 @@
 @media (max-width: 768px) {
     .wrap { padding: 0 16px; }
     .section { padding-top: 80px; padding-bottom: 80px; }
-    .inner-hero { padding: 140px 0 72px; min-height: 80vh; border-radius: 0 0 32px 32px; }
     .inner-hero__title br { display: none; } /* el corte en 2 líneas es para desktop; en celular corta solo */
     .panel, .inner-cta { margin: 16px 8px; border-radius: 32px; }
-    .panel--cream { padding: 80px 0; }
+    .panel--rosa { padding: 80px 0; }
     .inner-cta { padding: 96px 20px; }
     .split, .case__body { grid-template-columns: 1fr; gap: 32px; }
     .split__sticky { position: static; }
@@ -739,38 +714,6 @@
     .case__next { margin: 80px 8px 0; padding: 56px 0; }
     .case__next-inner { flex-direction: column; align-items: flex-start; }
     .case__next-thumb { width: 100%; }
-}
-
-/* ─── Línea "Jogging" que recorre la página (RunLine) ─── */
-.inner-page { position: relative; }
-
-.run-line {
-    position: absolute;
-    inset: 0;
-    z-index: 6;
-    pointer-events: none;
-}
-
-.run-line svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    overflow: visible;
-}
-
-.run-line svg path {
-    stroke: var(--run-color);
-    stroke-width: 44;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.run-line--azul { --run-color: var(--azul); }
-.run-line--naranja { --run-color: var(--naranja); }
-.run-line--rosa { --run-color: var(--rosa); }
-
-@media (max-width: 768px) {
-    .run-line svg path { stroke-width: 18; }
 }
 
 /* ─── Proyecto: bloques según el formato del material (CaseBlock) ─── */
@@ -1091,10 +1034,11 @@ body:has(.case) { background-color: #efece2; }
 /* ─── Hero "mesa desordenada" (Nosotros, components/ClutterHero.jsx) ─── */
 .clutter {
     position: relative;
-    background: var(--rosa) url("/assets/clutter/fondo.webp") center / cover no-repeat; /* fondo de Windows */
+    background: var(--rosa) url("/assets/clutter/fondo.webp?v=2") center / cover no-repeat; /* fondo de Windows */
     color: var(--color-dark);
     border-radius: 0 0 48px 48px;
     overflow: hidden;
+    isolation: isolate; /* los objetos arrastrados (z-index de Draggable) no pasan por encima del menú */
 }
 
 .clutter__desk {
@@ -1120,19 +1064,17 @@ body:has(.case) { background-color: #efece2; }
     pointer-events: none;
 }
 
+/* mismo título que los heros de Proyectos y Servicios (.showreel__title / .svc-desk__title) */
 .clutter__title {
-    font-family: 'Nikkei Journal', serif;
-    font-weight: 800;
-    font-size: clamp(2.8rem, 4vw, 4.2rem);
-    line-height: 0.92;
-    letter-spacing: -0.045em;
+    font: 750 clamp(2rem, 4vw, 3.6rem) / 0.95 'Jogging Sans', sans-serif;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
 }
 
 
 /* primera línea más chica: mismo ancho que "en movimiento." */
-.clutter__title-a { font-size: 0.845em; }
 
-.clutter__lead { max-width: 40ch; font-size: 1.05rem; line-height: 1.45; }
+.clutter__lead { max-width: 520px; font: 400 1.05rem / 1.4 'Jogging Sans', sans-serif; margin: 0; }
 
 .clutter__item {
     position: absolute;
@@ -1243,23 +1185,11 @@ body:has(.case) { background-color: #efece2; }
     padding: 7px 15px 5px 17px; /* el texto se corre 1px como al apretar */
 }
 
-/* como la demo: en pantallas chicas los objetos quedan atrás, en gris y velados */
-@media (max-width: 1000px) {
-    .clutter__desk::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: rgba(253, 110, 154, 0.5);
-    }
-    .clutter__item { filter: saturate(0); }
-}
+/* celular: los objetos van chicos alrededor del texto (ver MOVIL en ClutterHero), con sus colores */
 
 @media (max-width: 768px) {
     .clutter { border-radius: 0 0 32px 32px; }
     .clutter__head { width: calc(100vw - 32px); }
-    .clutter__title { font-size: 2.6rem; }
-    .clutter__title br { display: none; }
-    .clutter__title-a { font-size: 1em; }
 }
 
 /* ─── Contacto: agenda ─── */
@@ -1271,5 +1201,178 @@ body:has(.case) { background-color: #efece2; }
     border-radius: 24px;
     background: #fff;
 }
+/* caja de la agenda: aviso de carga encima del iframe hasta que Google termina (AgendaFrame) */
+.contacto__agenda-box { position: relative; }
+.contacto__cargando {
+    position: absolute; inset: 1.5px; border-radius: 24px; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: #fff; font: 500 1rem 'Jogging Sans', sans-serif; color: var(--color-dark);
+}
+.contacto__cargando i { width: 14px; height: 14px; border-radius: 50%; background: var(--azul); animation: agenda-late 1.2s ease-in-out infinite; }
+@keyframes agenda-late { 50% { opacity: 0.2; } }
 .contacto__agenda--vacia { display: grid; place-items: center; height: 320px; padding: 32px; text-align: center; background: var(--crema); }
 @media (max-width: 768px) { iframe.contacto__agenda { height: 680px; } }
+
+/* íconos pixel art del escritorio (mate, medialuna): sin suavizado */
+.clutter__item[data-id="mate"] img,
+.clutter__item[data-id="medialuna"] img { image-rendering: pixelated; }
+
+/* CD girando (sobre la imagen: el contenedor ya lleva la posición y la inclinación de cada modo) */
+.clutter__item[data-id="cd"] img { animation: clutter-cd 9s linear infinite; }
+@keyframes clutter-cd { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .clutter__item[data-id="cd"] img { animation: none; } }
+
+/* los objetos se pueden arrastrar con mouse o con el dedo (Draggable en ClutterHero) */
+.clutter__item { pointer-events: auto; }
+
+/* globito de ayuda estilo Windows 2000, arriba de los botones; se va al primer arrastre (ClutterHero) */
+.clutter__tip {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    translate: -50% 0;
+    padding: 3px 8px;
+    background: #ffffe1;
+    border: 1px solid #000;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+    color: #000;
+    font: 12px Tahoma, 'Segoe UI', sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    animation: clutter-tip 0.3s ease 2.2s forwards; /* aparece junto con el primer temblor */
+}
+@keyframes clutter-tip { to { opacity: 1; } }
+
+/* la mesa aparece recién cuando ClutterHero acomodó los objetos (si no, se ven un instante apilados arriba) */
+.clutter__desk { opacity: 0; }
+.clutter.is-lista .clutter__desk { opacity: 1; transition: opacity 0.35s ease; }
+
+
+/* Contacto sin hero: aire arriba para que la agenda no quede pegada al menú */
+.section.contacto { padding-top: 160px; }
+@media (min-width: 769px) {
+    .section.contacto { padding-bottom: 40px; }
+    iframe.contacto__agenda { height: max(520px, calc(100svh - 200px)); }
+}
+@media (max-width: 768px) { .section.contacto { padding-top: 110px; } }
+
+/* ─── Contacto: cielo lofi animado de fondo ─── */
+.contacto-lofi {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 48px 48px;
+    background: linear-gradient(180deg, #b9c4ff 0%, #d9d3ff 38%, #ffe3d3 78%, #ffd9c2 100%);
+    isolation: isolate;
+}
+.contacto-lofi .section.contacto { position: relative; z-index: 1; }
+.contacto-lofi__cielo { position: absolute; inset: 0; pointer-events: none; }
+/* nubes del sitio pasando lento, cada una a su ritmo */
+.contacto-lofi__nube { position: absolute; left: 0; opacity: 0.95; animation: lofi-nube linear infinite; }
+.contacto-lofi__nube--1 { top: 9%; width: 150px; animation-duration: 70s; animation-delay: -10s; }
+.contacto-lofi__nube--2 { top: 30%; width: 110px; animation-duration: 95s; animation-delay: -60s; }
+.contacto-lofi__nube--3 { top: 52%; width: 180px; animation-duration: 120s; animation-delay: -35s; }
+.contacto-lofi__nube--4 { top: 18%; width: 90px; animation-duration: 85s; animation-delay: -75s; }
+@keyframes lofi-nube { from { transform: translateX(-220px); } to { transform: translateX(100vw); } }
+/* brillitos que titilan */
+.contacto-lofi__brillo {
+    position: absolute; width: 14px; height: 14px; background: #fff;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: lofi-brillo 3.2s ease-in-out infinite;
+}
+.contacto-lofi__brillo--0 { left: 8%; top: 14%; }
+.contacto-lofi__brillo--1 { left: 22%; top: 40%; animation-delay: -0.8s; width: 9px; height: 9px; }
+.contacto-lofi__brillo--2 { left: 38%; top: 8%; animation-delay: -1.6s; }
+.contacto-lofi__brillo--3 { left: 47%; top: 62%; animation-delay: -2.4s; width: 10px; height: 10px; }
+.contacto-lofi__brillo--4 { left: 62%; top: 6%; animation-delay: -0.4s; width: 8px; height: 8px; }
+.contacto-lofi__brillo--5 { left: 88%; top: 12%; animation-delay: -1.2s; }
+.contacto-lofi__brillo--6 { left: 93%; top: 48%; animation-delay: -2s; width: 9px; height: 9px; }
+.contacto-lofi__brillo--7 { left: 5%; top: 70%; animation-delay: -2.8s; width: 10px; height: 10px; }
+@keyframes lofi-brillo { 0%, 100% { opacity: 0.15; scale: 0.6; } 50% { opacity: 1; scale: 1; } }
+/* lomas pastel abajo */
+.contacto-lofi__lomas { position: absolute; left: 0; bottom: 0; width: 100%; height: 22%; }
+@media (max-width: 768px) {
+    .contacto-lofi { border-radius: 0 0 32px 32px; }
+    .contacto-lofi__nube--3 { width: 120px; }
+    .contacto-lofi__lomas { height: 12%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .contacto-lofi__nube, .contacto-lofi__brillo { animation: none; }
+    .contacto-lofi__nube--1 { left: 6%; } .contacto-lofi__nube--2 { left: 40%; } .contacto-lofi__nube--3 { left: 70%; } .contacto-lofi__nube--4 { left: 85%; }
+}
+
+/* Contacto en escritorio: la agenda a 660px fijos, así Google siempre usa su diseño horizontal
+   (calendario y horarios lado a lado). El contenido arranca debajo del logo, así que el margen puede ser menor. */
+@media (min-width: 1100px) {
+    .section.contacto.wrap { padding-left: 6vw; padding-right: 6vw; }
+    .contacto .split { grid-template-columns: minmax(0, 1fr) 660px; gap: 56px; }
+}
+/* la caja recorta la parte de arriba de la agenda (logo, título y descripción, 250px en el diseño de 660px):
+   lo primero que se ve es el calendario con los horarios */
+@media (min-width: 1100px) {
+    .contacto .contacto__agenda-box {
+        height: max(520px, calc(100svh - 200px));
+        overflow: hidden;
+        border: 1.5px solid var(--color-dark);
+        border-radius: 24px;
+        background: #fff;
+    }
+    .contacto .contacto__agenda-box iframe.contacto__agenda {
+        height: calc(100% + 250px);
+        margin-top: -250px;
+        border: 0;
+        border-radius: 0;
+    }
+}
+
+/* Contacto en celular */
+@media (max-width: 1099px) {
+    /* la agenda también arranca en el calendario: se recorta el bloque de arriba (≈400px en el diseño apilado) */
+    .contacto .contacto__agenda-box {
+        height: 640px; /* calendario + días + el primer horario; el resto se scrollea adentro */
+        overflow: hidden;
+        border: 1.5px solid var(--color-dark);
+        border-radius: 24px;
+        background: #fff;
+    }
+    .contacto .contacto__agenda-box iframe.contacto__agenda {
+        height: calc(100% + 400px);
+        margin-top: -400px;
+        border: 0;
+        border-radius: 0;
+    }
+}
+@media (max-width: 768px) {
+    /* nubes más chicas y suaves para que no compitan con el título */
+    .contacto-lofi__nube { opacity: 0.55; }
+    .contacto-lofi__nube--1 { width: 90px; top: 3%; }
+    .contacto-lofi__nube--2 { width: 70px; }
+    .contacto-lofi__nube--4 { display: none; }
+    /* botones de mail y WhatsApp más compactos */
+    .contacto .contacto__links { gap: 10px; margin-top: 18px; }
+    .contacto .contacto__links .pill-btn { font-size: 0.95rem; padding: 12px 20px; }
+}
+
+/* Google dibuja su propia tarjeta con borde adentro de la agenda: el iframe es 28px más ancho que la caja
+   (14 por lado) y se recorta un poco más arriba, así ese borde queda afuera y solo se ve el de la caja.
+   En escritorio la columna mide 632px para que el iframe siga en 660px (mismo diseño y mismo recorte). */
+@media (min-width: 1100px) {
+    .contacto .split { grid-template-columns: minmax(0, 1fr) 632px; }
+    .contacto .contacto__agenda-box iframe.contacto__agenda { width: calc(100% + 28px); margin-left: -14px; margin-top: -240px; height: calc(100% + 240px); }
+}
+@media (max-width: 1099px) {
+    .contacto .contacto__agenda-box iframe.contacto__agenda { width: calc(100% + 28px); margin-left: -14px; margin-top: -382px; height: calc(100% + 382px); }
+}
+
+/* franja blanca arriba de la agenda: tapa la línea separadora de Google (su altura varía unos px según el
+   dispositivo y la tipografía) y deja aire sobre "Seleccioná una hora" */
+.contacto .contacto__agenda-box::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 22px;
+    background: #fff;
+    z-index: 2;
+    pointer-events: none;
+}

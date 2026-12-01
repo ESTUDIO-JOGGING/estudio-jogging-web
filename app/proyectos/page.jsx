@@ -1,7 +1,6 @@
 import InnerPage from '@/components/InnerPage';
-import InnerHero from '@/components/InnerHero';
+import Showreel from '@/components/Showreel';
 import InnerCta from '@/components/InnerCta';
-import RunLine from '@/components/RunLine';
 import ProjectGrid from '@/components/ProjectGrid';
 import ReelsSection from '@/components/ReelsSection';
 import { PROYECTOS, CATEGORIAS } from '@/lib/proyectos';
@@ -16,13 +15,12 @@ export default function Proyectos() {
     const items = PROYECTOS.map((p) => ({ ...p, cover: getMedia(p.slug).cover }));
     return (
         <InnerPage>
-            <RunLine color="rosa" />
-            <InnerHero
-                color="naranja"
-                eyebrow="Proyectos"
-                title={<>Lo que creamos <br />para otras marcas.</>}
-                lead="3D, FOOH, CGI y branding. Ideas que salen de la pantalla y se meten en la ciudad, en el packaging y en la conversación."
-            />
+            {/* hero: el reel del estudio (el mismo de la home) con el texto encima, abajo a la izquierda */}
+            <Showreel>
+                <span className="inner-eyebrow">Proyectos</span>
+                <h1 className="showreel__title">Lo que creamos <br />para otras marcas.</h1>
+                <p className="showreel__lead">3D, FOOH, CGI y branding. Ideas que salen de la pantalla y se meten en la ciudad, en el packaging y en la conversación.</p>
+            </Showreel>
             <section className="wrap section">
                 <ProjectGrid items={items} categorias={CATEGORIAS} />
             </section>

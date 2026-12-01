@@ -34,3 +34,32 @@
 @media (max-width: 768px) {
     .showreel__sound { right: 12px; bottom: 12px; padding: 6px 14px; font-size: 0.8rem; }
 }
+
+/* texto encima del reel (hero de Proyectos): abajo a la izquierda, sobre un degradé para que se lea */
+.showreel__overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 160px 4vw 40px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    color: var(--blanco-hueso);
+    pointer-events: none; /* el clic sigue activando el sonido del video */
+}
+.showreel__title {
+    font: 750 clamp(2rem, 4vw, 3.6rem) / 0.95 'Jogging Sans', sans-serif;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
+}
+.showreel__lead {
+    max-width: 520px;
+    font: 400 1.05rem / 1.4 'Jogging Sans', sans-serif;
+    margin: 0;
+    padding-right: 180px; /* que no choque con el botón de sonido */
+}
+
+@media (max-width: 768px) {
+    /* en celular el video es bajito: el texto va debajo, sobre el fondo oscuro del bloque */
+    .showreel__overlay { position: static; background: none; padding: 20px 16px 28px; }
+    .showreel__lead { font-size: 0.9rem; padding-right: 0; }
+}

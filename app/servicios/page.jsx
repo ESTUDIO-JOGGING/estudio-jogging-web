@@ -1,7 +1,6 @@
 import InnerPage from '@/components/InnerPage';
-import InnerHero from '@/components/InnerHero';
+import ServiciosEscritorio from '@/components/ServiciosEscritorio';
 import InnerCta from '@/components/InnerCta';
-import RunLine from '@/components/RunLine';
 import ServiceList from '@/components/ServiceList';
 
 export const metadata = {
@@ -20,21 +19,10 @@ const PASOS = [
 export default function Servicios() {
     return (
         <InnerPage>
-            <RunLine color="naranja" shape="espejo" />
-            <InnerHero
-                color="azul"
-                eyebrow="Servicios"
+            <ServiciosEscritorio
                 title={<>¿Qué podemos hacer <br />por tu marca?</>}
                 lead="Cuatro formas de ponernos en movimiento con vos: estrategia en redes, 3D de alto impacto, webs a medida y comunicación integral."
             />
-
-            <section className="panel panel--cream">
-                <div className="wrap">
-                    <p className="manifesto" data-words>
-                        Articulamos diseño, comunicación y tecnología 3D para que tu marca se vea, se entienda y se recuerde.
-                    </p>
-                </div>
-            </section>
 
             <ServiceList />
 

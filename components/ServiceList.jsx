@@ -36,7 +36,7 @@ export default function ServiceList() {
             </div>
             <ol className="service-list">
                 {SERVICIOS.map((s, i) => (
-                    <li key={s.titulo} className="service-row" data-reveal>
+                    <li key={s.titulo} id={`servicio-${i + 1}`} className="service-row" data-reveal>
                         <span className={`service-row__num badge-${s.color}`}>{String(i + 1).padStart(2, '0')}</span>
                         <h3 className="service-row__title">{s.titulo}</h3>
                         <div>

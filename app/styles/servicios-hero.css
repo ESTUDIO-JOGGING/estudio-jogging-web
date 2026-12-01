@@ -1,0 +1,231 @@
+/* ─── Hero de Servicios: escritorio de Windows con una ventana por servicio ─── */
+/* --svc-w: ancho de cada ventana; limitado por ancho y alto de pantalla para que entren las dos filas */
+.svc-desk {
+    --svc-w: min(520px, 33vw, calc((50svh - 52px) / 0.63));
+    position: relative;
+    height: 100svh;
+    min-height: 640px;
+    background: var(--azul) url("/assets/clutter/fondo.webp?v=2") center / cover no-repeat;
+    border-radius: 0 0 48px 48px;
+    overflow: hidden;
+    color: var(--color-dark);
+    isolation: isolate; /* el orden de las ventanas (z-index de Draggable) queda adentro del hero: nunca tapa el menú */
+}
+/* texto abajo a la izquierda, igual que el hero de Proyectos (mismos tamaños que .showreel__title / __lead) */
+.svc-desk::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 55%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+.svc-desk__head {
+    position: absolute;
+    left: 4vw;
+    bottom: 76px; /* arriba de la barra de tareas */
+    max-width: 560px;
+    z-index: 5;
+    color: var(--blanco-hueso);
+}
+.svc-desk__title { font: 750 clamp(2rem, 4vw, 3.6rem) / 0.95 'Jogging Sans', sans-serif; letter-spacing: -0.03em; margin: 0 0 14px; }
+.svc-desk__lead { max-width: 520px; font: 400 1.05rem / 1.4 'Jogging Sans', sans-serif; margin: 0; }
+
+.svc-desk__ventanas { display: contents; }
+
+/* ── Ventanas: dos columnas escalonadas a la derecha, se abren una tras otra al entrar ── */
+.svc-win {
+    position: absolute;
+    width: var(--svc-w); /* grandes: se pisan un poco, como ventanas abiertas */
+    background: #d4d0c8;
+    padding: 3px;
+    box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf, 0 10px 26px rgba(0, 0, 0, 0.25);
+    font: 12px Tahoma, 'Segoe UI', sans-serif;
+    z-index: 2;
+    transform-origin: 50% 120%;
+    animation: svc-abre 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+    animation-delay: calc(0.35s + var(--i) * 0.15s);
+    transition: scale 0.25s ease, opacity 0.25s ease;
+}
+@keyframes svc-abre { from { scale: 0.6; opacity: 0; } }
+.svc-win.is-cerrada { scale: 0.4; opacity: 0; pointer-events: none; } /* "minimizada" a la barra de tareas */
+/* en cascada; la primera columna nunca arranca antes de que termine el título */
+.svc-win--redes { left: max(38%, calc(4vw + 520px)); top: 2%; }
+.svc-win--tresd { left: min(65%, calc(100% - var(--svc-w) - 16px)); top: 5%; } /* nunca se sale por la derecha */
+.svc-win--web { left: max(42%, calc(4vw + 580px)); top: 41%; }
+.svc-win--comu { left: min(68%, calc(100% - var(--svc-w) - 16px)); top: 44%; }
+
+.svc-win__bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 3px 3px 6px;
+    background: linear-gradient(90deg, #0a246a, #a6caf0);
+    color: #fff;
+    font-weight: 700;
+}
+.svc-win__bar span { flex: 1; }
+.svc-win__bar button {
+    width: 16px; height: 14px; padding: 0; display: grid; place-items: center;
+    border: 0; background: #d4d0c8; color: #000; font: 700 10px/1 Tahoma, sans-serif;
+    box-shadow: inset -1px -1px #404040, inset 1px 1px #fff;
+    cursor: url("/assets/Cursor SVG/cursor-pointer.svg") 12 12, pointer;
+}
+.svc-win__bar button:active { box-shadow: inset 1px 1px #404040, inset -1px -1px #fff; }
+.svc-win__body {
+    aspect-ratio: 16 / 10;
+    margin: 3px 0;
+    background: #fff;
+    box-shadow: inset 1px 1px #808080, inset 2px 2px #404040, inset -1px -1px #fff;
+    overflow: hidden;
+    position: relative;
+}
+/* pie de la ventana: nombre del servicio y link que baja a su descripción */
+.svc-win__status {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 6px;
+    color: #000;
+    text-decoration: none;
+    box-shadow: inset 1px 1px #808080, inset -1px -1px #fff;
+    cursor: url("/assets/Cursor SVG/cursor-pointer.svg") 12 12, pointer;
+}
+.svc-win__status span:last-child { color: #0a246a; font-weight: 700; }
+.svc-win__status:hover span:last-child { text-decoration: underline; }
+
+/* Redes: grilla de reels reales que sube sola + un corazón que late */
+.svc-redes { height: 100%; }
+.svc-redes__grilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; animation: svc-feed 9s linear infinite; }
+.svc-redes__grilla img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; }
+@keyframes svc-feed { to { transform: translateY(calc(-100% / 3)); } } /* la grilla va triplicada: sube un tercio y repite */
+.svc-redes__like {
+    position: absolute; right: 8px; bottom: 8px; padding: 3px 8px;
+    background: #fff; border: 1px solid #000; color: var(--rojo); font-weight: 700;
+    animation: svc-late 1.2s ease-in-out infinite;
+}
+@keyframes svc-late { 50% { scale: 1.15; } }
+
+/* 3D: el FOOH del Obelisco (Dermaglós) */
+.svc-3d { height: 100%; background: #111; }
+.svc-3d video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.svc-3d__render { position: absolute; left: 8px; bottom: 8px; padding: 2px 6px; background: rgba(0, 0, 0, 0.6); color: #7CFC00; font-family: 'Lucida Console', monospace; font-size: 11px; }
+
+/* Web: la dirección se escribe y la página se arma por bloques */
+.svc-web__barra { padding: 5px 8px; background: #ece9d8; border-bottom: 1px solid #aca899; }
+.svc-web__url {
+    display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom;
+    width: 18ch; border-right: 1px solid #000; animation: svc-url 6s steps(18) infinite;
+}
+@keyframes svc-url { 0% { width: 0; } 35%, 100% { width: 18ch; } }
+.svc-web { height: 100%; display: flex; flex-direction: column; }
+.svc-web__pantalla { flex: 1; overflow: hidden; }
+.svc-web__pantalla img { width: 100%; display: block; animation: svc-scroll 24s ease-in-out infinite; }
+/* la tira tiene 7 secciones de la home: se detiene en cada una y vuelve arriba */
+@keyframes svc-scroll {
+    0.0%, 9.5% { transform: translateY(-0.000%); }
+    13.5%, 23.0% { transform: translateY(-14.286%); }
+    27.0%, 36.5% { transform: translateY(-28.571%); }
+    40.5%, 50.0% { transform: translateY(-42.857%); }
+    54.0%, 63.5% { transform: translateY(-57.143%); }
+    67.5%, 77.0% { transform: translateY(-71.429%); }
+    81.0%, 90.5% { transform: translateY(-85.714%); }
+    100% { transform: translateY(0); }
+}
+
+/* Comunicación: chat estilo WhatsApp que se va escribiendo */
+.svc-wsp { height: 100%; display: flex; flex-direction: column; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+.svc-wsp__head { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #008069; color: #fff; }
+.svc-wsp__head b { display: block; font-size: 12px; }
+.svc-wsp__head small { font-size: 10px; opacity: 0.85; }
+.svc-wsp__avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--azul); border: 2px solid #fff; }
+.svc-wsp__chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 8px; background: #efeae2; overflow: hidden; }
+.svc-wsp__msj {
+    position: relative; max-width: 80%; align-self: flex-start; padding: 4px 8px 3px;
+    background: #fff; border-radius: 0 8px 8px 8px; box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+    font-size: 11.5px; line-height: 1.3; color: #111;
+    opacity: 0; animation: svc-msj 9s ease infinite;
+}
+.svc-wsp__msj small { display: block; text-align: right; font-size: 9px; color: #667781; margin-top: 1px; }
+.svc-wsp__msj small em { font-style: normal; color: #53bdeb; }
+.svc-wsp__msj--yo { align-self: flex-end; background: #d9fdd3; border-radius: 8px 0 8px 8px; }
+.svc-wsp__msj:nth-child(2) { animation-delay: 1.4s; }
+.svc-wsp__msj:nth-child(3) { animation-delay: 2.8s; }
+.svc-wsp__escribiendo { display: flex; gap: 3px; padding: 7px 10px; animation-delay: 4s; }
+.svc-wsp__escribiendo i { width: 5px; height: 5px; border-radius: 50%; background: #8696a0; animation: svc-punto 0.9s ease-in-out infinite; }
+.svc-wsp__escribiendo i:nth-child(2) { animation-delay: 0.15s; }
+.svc-wsp__escribiendo i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes svc-msj { 0% { opacity: 0; translate: 0 8px; } 6%, 85% { opacity: 1; translate: 0 0; } 94%, 100% { opacity: 0; } }
+@keyframes svc-punto { 50% { translate: 0 -3px; } }
+
+/* globito de ayuda (como en Nosotros), arriba de la barra de tareas */
+.svc-desk__tip {
+    position: absolute; right: 24px; bottom: 52px; z-index: 6;
+    padding: 3px 8px; background: #ffffe1; border: 1px solid #000; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+    font: 12px Tahoma, 'Segoe UI', sans-serif; color: #000; white-space: nowrap; pointer-events: none;
+    opacity: 0; animation: clutter-tip 0.3s ease 1.6s forwards;
+}
+
+/* barra de tareas de Windows 2000 */
+.svc-taskbar {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+    display: flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px 0 28px;
+    background: #d4d0c8; box-shadow: inset 0 1px #fff, inset 0 2px #dfdfdf;
+    font: 12px Tahoma, 'Segoe UI', sans-serif;
+}
+.svc-taskbar__inicio, .svc-taskbar button, .svc-taskbar__hora { height: 26px; display: inline-flex; align-items: center; padding: 0 10px; color: #000; }
+.svc-taskbar__inicio { font-weight: 700; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080; margin-right: 6px; }
+.svc-taskbar button {
+    min-width: 130px; border: 0; background: #d4d0c8; font: inherit;
+    box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080;
+    cursor: url("/assets/Cursor SVG/cursor-pointer.svg") 12 12, pointer;
+}
+.svc-taskbar button.is-abierta { background: #e4e1db; box-shadow: inset 1px 1px #404040, inset -1px -1px #fff; font-weight: 700; }
+.svc-taskbar__hora { margin-left: auto; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+
+/* celular y tablet: ventanas apiladas, sin barra de tareas ni arrastre */
+@media (max-width: 1000px) {
+    .svc-desk { height: auto; min-height: 0; padding: 120px 16px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-radius: 0 0 32px 32px; }
+    .svc-desk__head { position: static; grid-column: 1 / -1; margin-bottom: 20px; color: var(--color-dark); }
+    .svc-desk::before { display: none; }
+    .svc-win { position: static; width: auto; }
+    .svc-win__bar button, .svc-taskbar, .svc-desk__tip { display: none; }
+}
+@media (max-width: 600px) {
+    /* el hero ocupa toda la pantalla, con el texto y las ventanas centrados */
+    .svc-desk { display: flex; flex-direction: column; justify-content: center; padding: 110px 16px 40px; min-height: 100svh; }
+    /* ventanas grandes en cascada (se pisan un poco, como en computadora); --h: alto de una ventana */
+    .svc-desk__ventanas { --w: 70vw; --h: calc(var(--w) * 0.625 + 36px); display: block; position: relative; height: calc(var(--h) * 1.85); }
+    .svc-desk .svc-win { position: absolute; width: var(--w); }
+    .svc-desk .svc-win--redes { left: 0; top: 0; }
+    .svc-desk .svc-win--tresd { left: calc(100% - var(--w)); top: calc(var(--h) * 0.12); }
+    .svc-desk .svc-win--web { left: 2%; top: calc(var(--h) * 0.78); }
+    .svc-desk .svc-win--comu { left: calc(98% - var(--w)); top: calc(var(--h) * 0.85); }
+    .svc-desk__head { margin-bottom: 26px; } /* aire entre el texto y las ventanas */
+    .svc-win { font-size: 10px; padding: 2px; }
+    .svc-win__bar { padding: 2px 2px 2px 4px; }
+    .svc-win__status span:first-child { display: none; } /* solo queda "Ver servicio ↓" */
+    .svc-win__status { justify-content: flex-end; padding: 2px 4px; }
+    .svc-redes__like, .svc-3d__render { font-size: 9px; padding: 1px 4px; }
+    .svc-wsp__head { padding: 3px 6px; gap: 5px; }
+    .svc-wsp__avatar { width: 16px; height: 16px; }
+    .svc-wsp__head b { font-size: 10px; }
+    .svc-wsp__msj { font-size: 9px; padding: 3px 6px 2px; }
+    .svc-wsp__chat { padding: 5px; gap: 3px; }
+    .svc-web__barra { padding: 3px 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .svc-win, .svc-redes__grilla, .svc-web__url, .svc-web__pantalla img, .svc-wsp__msj, .svc-redes__like { animation: none; }
+    .svc-wsp__msj { opacity: 1; }
+}
+
+/* ─── Página 404: ventana de error de Windows sobre el mismo fondo ─── */
+.pagina-404 { min-height: 100svh; display: grid; place-items: center; padding: 120px 16px 60px; background: var(--azul) url("/assets/clutter/fondo.webp?v=2") center / cover no-repeat; border-radius: 0 0 48px 48px; }
+.pagina-404__ventana { width: min(460px, 100%); background: #d4d0c8; padding: 3px; font: 13px Tahoma, 'Segoe UI', sans-serif; color: #000; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf, 0 12px 30px rgba(0,0,0,.3); }
+.pagina-404__cuerpo { display: flex; gap: 16px; align-items: flex-start; padding: 20px 16px 8px; }
+.pagina-404__x { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #e81123; color: #fff; font: 700 22px/1 Tahoma, sans-serif; }
+.pagina-404 h1 { font: 700 16px/1.3 Tahoma, 'Segoe UI', sans-serif; margin: 0 0 6px; }
+.pagina-404 p { margin: 0; }
+.pagina-404__botones { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px 14px; }
+.pagina-404__botones a { min-width: 96px; padding: 5px 14px; text-align: center; background: #d4d0c8; color: #000; text-decoration: none; box-shadow: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; }

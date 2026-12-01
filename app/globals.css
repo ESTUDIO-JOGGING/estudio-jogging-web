@@ -10,4 +10,5 @@
 @import './styles/home-hero.css';    /* hero ilustrado con botones */
 @import './styles/cursor.css';        /* burbuja del cursor y transición del logo */
 @import './styles/pages.css';         /* páginas internas (servicios, nosotros, proyectos) */
+@import './styles/servicios-hero.css'; /* hero de Servicios: escritorio de Windows */
 @import './styles/responsive.css';    /* ajustes para tablet y celular */

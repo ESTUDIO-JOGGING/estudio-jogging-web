@@ -193,7 +193,8 @@ export default function HomeHero() {
                 ref={playerRef}
                 onClick={toggleMute}
             >
-                {/* Fondo: hoy es la ilustración (poster). Para un video, agregar src con el .mp4 de public/ */}
+                {/* Fondo: video animado del escritorio (versión liviana en celular); el poster es su primer cuadro
+                    y se ve al instante mientras el video carga */}
                 <video
                     ref={videoRef}
                     poster="/assets/hero-escritorio.webp"
@@ -203,7 +204,10 @@ export default function HomeHero() {
                     playsInline
                     className="home-hero__video"
                     style={{ objectFit: 'cover', backgroundColor: '#111' }}
-                />
+                >
+                    <source media="(max-width: 768px)" src="/media/hero/hero-1280.mp4" type="video/mp4" />
+                    <source src="/media/hero/hero-1920.mp4" type="video/mp4" />
+                </video>
 
                 {/* música de fondo (4,7 MB): no se descarga hasta que se activa el sonido (toggleMute le da play) */}
                 <audio ref={audioRef} src="/musica-hero.mp3" preload="none" loop muted />
