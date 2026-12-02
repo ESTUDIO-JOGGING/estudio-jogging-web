@@ -18,7 +18,8 @@ function VideoDiferido({ src, poster, className, alt }) {
 }
 
 // Imagen o video según extensión; sin src => placeholder.
-export default function Media({ src, alt = '', className = '', label }) {
+// width/height (opcional): medidas reales de la imagen, para reservar el lugar
+export default function Media({ src, alt = '', className = '', label, width, height }) {
     if (!src) {
         return (
             <div className={`media-placeholder ${className}`} aria-label={alt}>
@@ -31,5 +32,5 @@ export default function Media({ src, alt = '', className = '', label }) {
         const slug = src.match(/\/media\/proyectos\/([^/]+)\/cover-/)?.[1];
         return <VideoDiferido className={className} src={src} poster={slug ? `/media/posters/${slug}.webp` : undefined} alt={alt} />;
     }
-    return <img className={className} src={src} alt={alt} loading="lazy" />;
+    return <img className={className} src={src} alt={alt} width={width} height={height} loading="lazy" />;
 }

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { Draggable } from 'gsap/Draggable';
@@ -137,6 +138,7 @@ function ordenGrilla(desk, head, w, h) {
 }
 
 export default function ClutterHero({ title, lead }) {
+    preload('/assets/clutter/fondo.webp?v=3', { as: 'image', fetchPriority: 'high' });
     const deskRef = useRef(null);
     const headRef = useRef(null);
     const modoRef = useRef('caos');

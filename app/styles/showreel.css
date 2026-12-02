@@ -59,7 +59,10 @@
 }
 
 @media (max-width: 768px) {
-    /* en celular el video es bajito: el texto va debajo, sobre el fondo oscuro del bloque */
+    /* en celular el video es bajito: franja arriba (logo y menú), video, y el texto debajo, todo sobre el negro del bloque */
+    .showreel-section--hero { --franja: 92px; padding-top: var(--franja); }
+    /* el botón de sonido va sobre la esquina del video, no sobre el texto */
+    .showreel-section--hero .showreel__sound { top: calc(var(--franja) + 56.25vw - 12px); bottom: auto; transform: translateY(-100%); }
     .showreel__overlay { position: static; background: none; padding: 20px 16px 28px; }
     .showreel__lead { font-size: 0.9rem; padding-right: 0; }
 }

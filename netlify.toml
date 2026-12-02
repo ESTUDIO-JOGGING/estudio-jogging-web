@@ -5,3 +5,25 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Caché: sin esto el navegador vuelve a consultar cada archivo en cada página.
+# Tipografías: un año. Imágenes y videos: un día (si se reemplaza un archivo con el mismo nombre, puede verse el viejo hasta un día).
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/logo/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

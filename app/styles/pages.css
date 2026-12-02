@@ -1034,7 +1034,7 @@ body:has(.case) { background-color: #efece2; }
 /* ─── Hero "mesa desordenada" (Nosotros, components/ClutterHero.jsx) ─── */
 .clutter {
     position: relative;
-    background: var(--rosa) url("/assets/clutter/fondo.webp?v=2") center / cover no-repeat; /* fondo de Windows */
+    background: var(--rosa) url("/assets/clutter/fondo.webp?v=3") center / cover no-repeat; /* fondo de Windows */
     color: var(--color-dark);
     border-radius: 0 0 48px 48px;
     overflow: hidden;
@@ -1362,9 +1362,21 @@ body:has(.case) { background-color: #efece2; }
     .contacto .contacto__agenda-box iframe.contacto__agenda { width: calc(100% + 28px); margin-left: -14px; margin-top: -240px; height: calc(100% + 240px); }
 }
 @media (max-width: 1099px) {
-    .contacto .contacto__agenda-box iframe.contacto__agenda { width: calc(100% + 28px); margin-left: -14px; margin-top: -382px; height: calc(100% + 382px); }
+    .contacto .contacto__agenda-box iframe.contacto__agenda { width: calc(100% + 28px); margin-left: -14px; margin-top: -374px; height: calc(100% + 374px); }
 }
 
+
+/* El formulario de reserva de Google se abre centrado en el alto total del iframe. Con el iframe apenas más alto
+   que la caja, su comienzo caía en la parte recortada y no se podía ver. Ahora el iframe es lo bastante alto para que
+   el formulario entero (747px en escritorio, 811px en celular) quede debajo del recorte, y scrollea la caja. */
+.contacto .contacto__agenda-box { overflow: hidden auto; scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, 0.35) transparent; }
+@media (min-width: 1100px) {
+    .contacto .split { grid-template-columns: minmax(0, 1fr) 642px; } /* 632 + la barra de scroll */
+    .contacto .contacto__agenda-box iframe.contacto__agenda { width: 660px; max-width: none; height: max(1300px, calc(100% + 240px)); }
+}
+@media (max-width: 1099px) {
+    .contacto .contacto__agenda-box iframe.contacto__agenda { height: max(1640px, calc(100% + 374px)); }
+}
 /* franja blanca arriba de la agenda: tapa la línea separadora de Google (su altura varía unos px según el
    dispositivo y la tipografía) y deja aire sobre "Seleccioná una hora" */
 .contacto .contacto__agenda-box::before {

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 // Video de un proyecto: arranca solo (sin sonido) cuando entra en pantalla y se pausa al salir.
 // El botón activa el audio; si otro video tenía sonido, ese se silencia.
 // onOpen (opcional): click en el video (no en el botón de sonido) lo abre en grande
-export default function CaseVideo({ src, poster, label, className = '', mudo, onOpen }) {
+export default function CaseVideo({ src, poster, label, className = '', mudo, width, height, onOpen }) {
     const ref = useRef(null);
     const [muted, setMuted] = useState(true);
 
@@ -46,7 +46,7 @@ export default function CaseVideo({ src, poster, label, className = '', mudo, on
                     onKeyDown: (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onOpen(); } },
                 })}
             >
-                <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label} />
+                <video ref={ref} src={src} poster={poster} width={width} height={height} muted loop playsInline preload="none" aria-label={label} />
                 {!mudo && <button type="button" className="case-video__sound" onClick={toggleSound} aria-pressed={!muted} aria-label={muted ? 'Activar sonido' : 'Silenciar'}>
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" />

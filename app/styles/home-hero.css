@@ -21,6 +21,8 @@
     height: 56.25vw;
     min-height: 100vh;
     min-width: 177.78vh;
+    min-height: 100svh; /* mismo alto que el hero: no cambia al scrollear en el celular */
+    min-width: 177.78svh;
     border: none;
     pointer-events: none;
 }
@@ -44,6 +46,21 @@
     opacity: 0;
     transform: scale(0) rotate(-30deg);
     transform-origin: left center;
+}
+
+/* celular / pantalla táctil: a la vista desde el principio, abajo a la derecha del hero
+   (el toque la atraviesa y llega al hero, que activa o silencia) */
+@media (hover: none), (max-width: 900px) {
+    .sound-bubble {
+        position: absolute;
+        top: calc(100svh - 104px);
+        left: auto;
+        right: 16px;
+        z-index: 5;
+        opacity: 1;
+        transform: scale(0.8);
+        transform-origin: right bottom;
+    }
 }
 
 /* nube detrás de los íconos */

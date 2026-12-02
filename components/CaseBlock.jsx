@@ -1,6 +1,7 @@
 import Media from '@/components/Media';
 import CaseVideo from '@/components/CaseVideo';
 import CaseCarousel from '@/components/CaseCarousel';
+import { medidas } from '@/lib/media';
 
 // Un bloque del interior de un proyecto (tipos documentados en lib/proyectos.js).
 // base: carpeta pública del proyecto, ej. /media/proyectos/dermaglos
@@ -8,11 +9,11 @@ import CaseCarousel from '@/components/CaseCarousel';
 function Piece({ base, src, label, mudo, className = '' }) {
     const url = `${base}/${src}`;
     if (/\.mp4$/i.test(src)) {
-        return <CaseVideo src={url} poster={url.replace(/\.mp4$/i, '.jpg')} label={label} mudo={mudo} className={className} />;
+        return <CaseVideo src={url} poster={url.replace(/\.mp4$/i, '.jpg')} label={label} mudo={mudo} className={className} {...medidas(url)} />;
     }
     return (
         <figure className={`case-piece ${className}`}>
-            <Media src={url} alt={label || ''} />
+            <Media src={url} alt={label || ''} {...medidas(url)} />
             {label && <figcaption>{label}</figcaption>}
         </figure>
     );

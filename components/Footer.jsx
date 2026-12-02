@@ -128,7 +128,7 @@ export default function Footer() {
             {/* Logo grande "Estudio Creativo Jogging" */}
             <div className="footer-bottom">
                 <div className="footer-big-text">
-                    <img src="/logo/Logo%20footer%20Jogging.svg" alt="Jogging" className="footer-logo__svg" />
+                    <img src="/logo/Logo%20footer%20Jogging.svg" alt="Jogging" className="footer-logo__svg" loading="lazy" />
                 </div>
 
                 {/* créditos */}

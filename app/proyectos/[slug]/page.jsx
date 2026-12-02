@@ -3,7 +3,8 @@ import InnerCta from '@/components/InnerCta';
 import Media from '@/components/Media';
 import CaseBlock from '@/components/CaseBlock';
 import { PROYECTOS } from '@/lib/proyectos';
-import { getMedia } from '@/lib/media';
+import { preload } from 'react-dom';
+import { getMedia, medidas } from '@/lib/media';
 import { OPEN_GRAPH } from '@/lib/seo';
 
 export const dynamicParams = false;
@@ -39,6 +40,9 @@ export default async function Proyecto({ params }) {
     const bloques = p.bloques?.length ? p.bloques : null;
     const base = `/media/proyectos/${slug}`;
     const dark = p.color === 'azul' || p.color === 'rojo';
+    // lo primero que se ve (imagen o póster del primer bloque) se pide con prioridad
+    const primera = bloques && !bloques[0].items && `${base}/${bloques[0].src.replace(/\.mp4$/i, '.jpg')}`;
+    if (primera) preload(primera, { as: 'image', fetchPriority: 'high' });
     const relato = bloques?.[0].tipo === 'relato';
     const descripcion = (
         <>
@@ -104,7 +108,7 @@ export default async function Proyecto({ params }) {
                         <div className="case__gallery">
                             {items.map((src, n) => (
                                 <div key={src || n} className="case__img-wrap" data-reveal>
-                                    <Media src={src} alt={`${p.cliente} ${n + 1}`} className="case__img" />
+                                    <Media src={src} alt={`${p.cliente} ${n + 1}`} className="case__img" {...medidas(src)} />
                                 </div>
                             ))}
                         </div>

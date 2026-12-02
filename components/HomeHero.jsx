@@ -49,6 +49,8 @@ export default function HomeHero() {
         const bubble = bubbleRef.current;
         const hero = playerRef.current;
         if (!bubble || !hero) return;
+        // celular / pantalla táctil: no hay cursor; la nube queda fija y a la vista (home-hero.css)
+        if (window.matchMedia('(hover: none), (max-width: 900px)').matches) return;
 
         const xTo = gsap.quickTo(bubble, 'x', { duration: 0.5, ease: 'power3' });
         const yTo = gsap.quickTo(bubble, 'y', { duration: 0.5, ease: 'power3' });
@@ -105,8 +107,10 @@ export default function HomeHero() {
     /* ── Mantiene los botones pegados a las pantallas de la ilustración ── */
     useEffect(() => {
         const updateOverlayPositions = () => {
-            const vw = window.innerWidth;
-            const vh = window.innerHeight;
+            // se mide el hero y no la ventana: en el celular la ventana crece al esconderse la barra del
+            // navegador (al scrollear) y los botones se corrían de la ilustración
+            const vw = playerRef.current.clientWidth;
+            const vh = playerRef.current.clientHeight;
             const monitor = coverRectToViewport(OVERLAY_RECTS.monitor, vw, vh);
             // Celular: la notebook queda fuera del recorte, "Contáctanos" va en el monitor debajo de "Proyectos"
             const laptop = coverRectToViewport(vw <= 900 ? OVERLAY_RECTS.monitor : OVERLAY_RECTS.laptop, vw, vh);
@@ -193,7 +197,7 @@ export default function HomeHero() {
                 ref={playerRef}
                 onClick={toggleMute}
             >
-                {/* Fondo: video animado del escritorio (versión liviana en celular); el poster es su primer cuadro
+                {/* Fondo: video animado del escritorio (en celular va el más grande: se recorta vertical y se amplía, con menos resolución se ve borroso); el poster es su primer cuadro
                     y se ve al instante mientras el video carga */}
                 <video
                     ref={videoRef}
@@ -205,7 +209,7 @@ export default function HomeHero() {
                     className="home-hero__video"
                     style={{ objectFit: 'cover', backgroundColor: '#111' }}
                 >
-                    <source media="(max-width: 768px)" src="/media/hero/hero-1280.mp4" type="video/mp4" />
+                    <source media="(max-width: 768px)" src="/media/hero/hero-2560.mp4" type="video/mp4" />
                     <source src="/media/hero/hero-1920.mp4" type="video/mp4" />
                 </video>
 

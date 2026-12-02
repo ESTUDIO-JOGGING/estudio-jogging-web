@@ -29,7 +29,7 @@ export default function Showreel({ children }) {
     };
 
     return (
-        <section className="showreel-section" id="showreel-section">
+        <section className={`showreel-section${children ? ' showreel-section--hero' : ''}`} id="showreel-section">
             <video
                 ref={videoRef}
                 className="showreel__video"

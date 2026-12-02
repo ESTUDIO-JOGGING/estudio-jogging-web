@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
 import gsap from 'gsap';
 import { Draggable } from 'gsap/Draggable';
 
@@ -21,7 +22,7 @@ function Contenido({ id }) {
         <div className="svc-redes">
             {/* grilla de reels reales que sube sola (duplicada para que el loop no salte) */}
             <div className="svc-redes__grilla">
-                {[...POSTS, ...POSTS, ...POSTS].map((p, i) => <img key={i} src={`/media/reels/mini/${p}.webp`} alt="" draggable="false" />)}
+                {[...POSTS, ...POSTS, ...POSTS].map((p, i) => <img key={i} src={`/media/reels/mini/${p}.webp`} alt="" draggable="false" fetchPriority="low" />)}
             </div>
             <span className="svc-redes__like">♥ 1.2k</span>
         </div>
@@ -36,7 +37,7 @@ function Contenido({ id }) {
         <div className="svc-web">
             <div className="svc-web__barra"><span className="svc-web__url">estudiojogging.com</span></div>
             {/* capturas de la home (hero, reel, equipo, servicios, marcas, reels, footer) que se van "scrolleando" */}
-            <div className="svc-web__pantalla"><img src="/media/servicios/web-captura.webp" alt="" draggable="false" /></div>
+            <div className="svc-web__pantalla"><img src="/media/servicios/web-captura.webp" alt="" draggable="false" fetchPriority="low" /></div>
         </div>
     );
     return (
@@ -57,6 +58,7 @@ function Contenido({ id }) {
 }
 
 export default function ServiciosEscritorio({ title, lead }) {
+    preload('/assets/clutter/fondo.webp?v=3', { as: 'image', fetchPriority: 'high' }); // el fondo, antes que lo de las ventanas
     const ref = useRef(null);
     const [cerradas, setCerradas] = useState([]);
     const [tip, setTip] = useState(true);
