@@ -5,10 +5,10 @@ import CaseCarousel from '@/components/CaseCarousel';
 // Un bloque del interior de un proyecto (tipos documentados en lib/proyectos.js).
 // base: carpeta pública del proyecto, ej. /media/proyectos/dermaglos
 
-function Piece({ base, src, label, className = '' }) {
+function Piece({ base, src, label, mudo, className = '' }) {
     const url = `${base}/${src}`;
     if (/\.mp4$/i.test(src)) {
-        return <CaseVideo src={url} poster={url.replace(/\.mp4$/i, '.jpg')} label={label} className={className} />;
+        return <CaseVideo src={url} poster={url.replace(/\.mp4$/i, '.jpg')} label={label} mudo={mudo} className={className} />;
     }
     return (
         <figure className={`case-piece ${className}`}>
@@ -24,12 +24,12 @@ export default function CaseBlock({ b, base, children }) {
         case 'relato':
             return (
                 <div className="cb-relato" data-reveal>
-                    <Piece base={base} src={b.src} label={b.label} />
+                    <Piece base={base} src={b.src} label={b.label} mudo={b.mudo} />
                     <div className="cb-relato__text">{children}</div>
                 </div>
             );
         case 'ancho':
-            return <div className="cb-wide" data-reveal><Piece base={base} src={b.src} label={b.label} /></div>;
+            return <div className="cb-wide" data-reveal><Piece base={base} src={b.src} label={b.label} mudo={b.mudo} /></div>;
         case 'fila':
             return (
                 <div className={`cb-row${b.grande ? ' cb-row--grande' : ''}${b.ajustar ? ' cb-row--ajustar' : ''}${b.tarjeta ? ' cb-row--tarjeta' : ''}`}>
