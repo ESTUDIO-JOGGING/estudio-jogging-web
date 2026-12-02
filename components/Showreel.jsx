@@ -1,9 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
 
 // Reel del estudio: arranca en silencio cuando entra en pantalla; clic para activar el sonido.
 // children (opcional): texto que va encima del video, abajo a la izquierda (lo usa el hero de Proyectos)
 export default function Showreel({ children }) {
+    // como hero (Proyectos) su imagen es lo primero que se ve; en la home está más abajo y no se adelanta nada
+    if (children) preload('/media/showreel/reel-jogging.jpg', { as: 'image', fetchPriority: 'high' });
     const videoRef = useRef(null);
     const [sound, setSound] = useState(false);
 
@@ -12,7 +15,7 @@ export default function Showreel({ children }) {
         const io = new IntersectionObserver(([e]) => {
             if (e.isIntersecting) video.play().catch(() => { });
             else video.pause();
-        }, { threshold: 0.25 });
+        }, { threshold: 0.1 });
         io.observe(video);
         return () => io.disconnect();
     }, []);
@@ -37,7 +40,7 @@ export default function Showreel({ children }) {
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none" /* son 6 a 11 MB: se descarga recién cuando entra en pantalla */
                 aria-label="Reel de Estudio Jogging"
                 onClick={toggleSound}
             >
