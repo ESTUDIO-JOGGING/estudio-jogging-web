@@ -4,8 +4,8 @@ import AgendaFrame from '@/components/AgendaFrame';
 import { AGENDA_URL, WHATSAPP_URL } from '@/lib/data';
 
 export const metadata = {
-    title: 'Contacto — Estudio Jogging',
-    description: 'Agendá una charla con Estudio Jogging o escribinos por mail o WhatsApp.',
+    title: 'Contacto: reservá una charla — Estudio Jogging',
+    description: 'Agendá una charla con Estudio Jogging o escribinos por mail o WhatsApp. Contanos tu proyecto.',
 };
 
 export default function Contacto() {

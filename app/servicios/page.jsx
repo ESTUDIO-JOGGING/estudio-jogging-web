@@ -4,8 +4,8 @@ import InnerCta from '@/components/InnerCta';
 import ServiceList from '@/components/ServiceList';
 
 export const metadata = {
-    title: 'Servicios — Estudio Jogging',
-    description: 'Social media estratégico, proyectos 3D, CGI y FOOH, ecosistemas web y comunicación empresarial.',
+    title: 'Servicios: redes, 3D, CGI, FOOH y web — Estudio Jogging',
+    description: 'Social media estratégico, proyectos 3D, CGI y FOOH, ecosistemas web y comunicación empresarial. Conocé qué podemos hacer por tu marca.',
 };
 
 // Contenido agregado (derivado del texto de "Equipo"): cómo trabajamos.

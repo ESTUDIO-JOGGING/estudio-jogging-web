@@ -20,22 +20,15 @@ const HorizontalWords = () => {
 
             const arrows = container.querySelectorAll('.horizontal-words__arrow-svg path, .horizontal-words__arrow-end-svg path');
 
-            // La frase entra desde la derecha y se queda en pantalla (no sale del todo).
-            // Se mide con su tamaño real, así funciona con cualquier largo de frase.
-            const h2El = container.querySelector('.horizontal-words__h2');
-            gsap.set(textRef, { x: 0, xPercent: 0 });
-            // Medido en cada refresh (no una sola vez al cargar): si la fuente todavía no cargó,
-            // la frase mide menos y el recorrido terminaba antes de mostrarla entera.
-            const measure = () => {
-                const x = gsap.getProperty(textRef, 'x');
-                const r = h2El.getBoundingClientRect();
-                return { left: r.left - x, right: r.right - x };
-            };
-            // al terminar, el final de la frase queda al 42% del ancho (ajustar ese número para correrla)
+            // La frase entra desde la derecha y al final su cola queda al 42% del ancho.
+            // Se corre en % de su propio ancho (xPercent), sin medirla: si la fuente carga tarde el recorrido se ajusta solo.
+            // La tira tiene 25vw de padding a cada lado (horizontal-words.css): de ahí 0.75 = 1 - 0.25 y 0.67 = 0.42 + 0.25.
             const scrollTween = gsap.fromTo(textRef, {
-                x: () => window.innerWidth - measure().left,         // arranca justo afuera, a la derecha
+                xPercent: 0,
+                x: () => window.innerWidth * 0.75, // arranca justo afuera, a la derecha
             }, {
-                x: () => window.innerWidth * 0.42 - measure().right, // termina con la cola de la frase al 42%
+                xPercent: -100,
+                x: () => window.innerWidth * 0.67, // ajustar este número para correr el final
                 ease: 'none',
                 invalidateOnRefresh: true,
                 scrollTrigger: {
@@ -84,7 +77,8 @@ const HorizontalWords = () => {
 
         }, sectionRef);
 
-        document.fonts?.ready.then(() => ScrollTrigger.refresh());
+        // con la fuente ya cargada se recalcula cuándo entra cada letra
+        document.fonts?.load('800 1em "Nikkei Journal"').then(() => ScrollTrigger.refresh());
 
         return () => ctx.revert();
     }, []);
@@ -96,13 +90,13 @@ const HorizontalWords = () => {
                     <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 386 127" fill="none" className="horizontal-words__arrow-svg"><path d="M2 123C9 35.9999 84.5 17 124 25.9999C217.764 47.3635 207 115 177.5 123C105.777 142.45 110.737 1.99991 232.5 2C310.5 2.00006 366.5 79 376 118L356.5 105.5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" ></path><path d="M2 123C9 35.9999 84.5 17 124 25.9999C217.764 47.3635 207 115 177.5 123C105.777 142.45 110.737 1.99991 232.5 2C310.5 2.00006 366.5 79 376 118L384 97" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" ></path></svg>
                     <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 140 127" fill="none" className="horizontal-words__arrow-end-svg"><path d="M2.03125 2.42188C100.469 2.42188 130.156 52.4219 118.437 125.078L99.6875 107.891" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" ></path><path d="M2.03125 2.42188C100.469 2.42188 130.156 52.4219 118.438 125.078L137.969 110.234" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" ></path></svg>
 
-                    <h2 className="display horizontal-words__h2" aria-label={PHRASE}>
+                    <h1 className="display horizontal-words__h2" aria-label={PHRASE}>
                         {PHRASE.split("").map((char, i) =>
                             char === " " ? " " : (
                                 <div key={i} className="letter" aria-hidden="true" style={{ position: "relative", display: "inline-block" }}>{char}</div>
                             )
                         )}
-                    </h2>
+                    </h1>
                 </div>
             </div>
 

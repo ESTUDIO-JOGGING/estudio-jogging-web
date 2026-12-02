@@ -1,6 +1,6 @@
 import InnerPage from '@/components/InnerPage';
 
-export const metadata = { title: 'Página no encontrada — Estudio Jogging' };
+export const metadata = { title: 'Página no encontrada — Estudio Jogging', robots: { index: false }, alternates: { canonical: null } };
 
 // 404 con la estética del escritorio de Windows del sitio (Nosotros / Servicios)
 export default function NotFound() {

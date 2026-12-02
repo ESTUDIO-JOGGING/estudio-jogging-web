@@ -3,8 +3,8 @@ import ClutterHero from '@/components/ClutterHero';
 import InnerCta from '@/components/InnerCta';
 
 export const metadata = {
-    title: 'Nosotros — Estudio Jogging',
-    description: 'Somos un equipo creativo en movimiento que articula diseño, comunicación y tecnología 3D.',
+    title: 'Nosotros: equipo creativo — Estudio Jogging',
+    description: 'Somos un equipo creativo en movimiento que articula diseño, comunicación y tecnología 3D. Conocé cómo nació Estudio Jogging.',
 };
 
 const FOTOS = [

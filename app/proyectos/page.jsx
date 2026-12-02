@@ -7,8 +7,8 @@ import { PROYECTOS, CATEGORIAS } from '@/lib/proyectos';
 import { getMedia } from '@/lib/media';
 
 export const metadata = {
-    title: 'Proyectos — Estudio Jogging',
-    description: 'Lo que creamos para otras marcas: 3D, CGI, FOOH, branding y dirección de arte.',
+    title: 'Proyectos de 3D, CGI, FOOH y branding — Estudio Jogging',
+    description: 'Conocé los proyectos que creamos para Dermaglós, Portsaid, Panalab, LAR y otras marcas: 3D, CGI, FOOH, branding y dirección de arte.',
 };
 
 export default function Proyectos() {

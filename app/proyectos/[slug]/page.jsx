@@ -4,6 +4,7 @@ import Media from '@/components/Media';
 import CaseBlock from '@/components/CaseBlock';
 import { PROYECTOS } from '@/lib/proyectos';
 import { getMedia } from '@/lib/media';
+import { OPEN_GRAPH } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -16,10 +17,13 @@ const find = (slug) => PROYECTOS.find((p) => p.slug === slug);
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const p = find(slug);
+    const largo = `${p.cliente} — ${p.titulo} — Estudio Jogging`;
     return {
-        title: `${p.cliente} — ${p.titulo} — Estudio Jogging`,
-        description: p.texto[0],
+        title: largo.length <= 65 ? largo : `${p.cliente} — Estudio Jogging`, // Google corta los más largos
+        description: p.seo,
         keywords: p.keywords,
+        // imagen al compartir: public/media/og/<slug>.jpg (1200×630)
+        openGraph: { ...OPEN_GRAPH, images: [{ url: `/media/og/${slug}.jpg`, width: 1200, height: 630, alt: `${p.cliente}: ${p.titulo}` }] },
     };
 }
 
