@@ -5,7 +5,7 @@ import ServiceList from '@/components/ServiceList';
 
 export const metadata = {
     title: 'Servicios: redes, 3D, CGI, FOOH y web — Estudio Jogging',
-    description: 'Social media estratégico, proyectos 3D, CGI y FOOH, ecosistemas web y comunicación empresarial. Conocé qué podemos hacer por tu marca.',
+    description: 'Departamento creativo on demand, proyectos 3D, CGI y FOOH, branding, ecosistemas web y social media. Conocé qué podemos hacer por tu marca.',
 };
 
 // Contenido agregado (derivado del texto de "Equipo"): cómo trabajamos.
@@ -21,7 +21,7 @@ export default function Servicios() {
         <InnerPage>
             <ServiciosEscritorio
                 title={<>¿Qué podemos hacer <br />por tu marca?</>}
-                lead="Cuatro formas de ponernos en movimiento con vos: estrategia en redes, 3D de alto impacto, webs a medida y comunicación integral."
+                lead="Cinco formas de ponernos en movimiento con vos: un departamento creativo a demanda, 3D de alto impacto, branding, webs a medida y estrategia en redes."
             />
 
             <ServiceList />

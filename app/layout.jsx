@@ -49,7 +49,7 @@ const ESTUDIO = {
                 { '@type': 'Country', name: 'Argentina' },
                 { '@type': 'Place', name: 'Internacional' },
             ],
-            knowsAbout: ['Social media', '3D', 'CGI', 'FOOH', 'Branding', 'Diseño web', 'Comunicación empresarial'],
+            knowsAbout: ['Social media', '3D', 'CGI', 'FOOH', 'Branding', 'Diseño web', 'Departamento creativo on demand'],
             sameAs: SOCIAL_ICONS.filter((s) => s.label !== 'Spotify').map((s) => s.href),
         },
         {

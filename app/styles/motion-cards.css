@@ -36,7 +36,8 @@
     color: var(--color-dark);
     position: relative;
     display: inline-block;
-    top: -30px;
+    top: -1.875rem;
+    margin-top: 1.5rem; /* aire entre el título y la frase; en rem para que acompañe el tamaño de letra del navegador */
     white-space: nowrap;
 }
 

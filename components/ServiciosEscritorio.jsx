@@ -10,10 +10,10 @@ gsap.registerPlugin(Draggable);
 // Cada ventana muestra algo real o una animación del servicio; se pueden arrastrar, traer al frente,
 // minimizar/cerrar (van a la barra de tareas) y volver a abrir desde la barra. El pie de cada una baja a su servicio.
 const VENTANAS = [
-    { id: 'redes', titulo: 'Redes.exe', servicio: 'Social media estratégico', n: 1 },
+    { id: 'redes', titulo: 'Redes.exe', servicio: 'Social media estratégico', n: 5 },
     { id: 'tresd', titulo: '3D.exe', servicio: '3D, CGI y FOOH', n: 2 },
-    { id: 'web', titulo: 'Web.exe', servicio: 'Ecosistemas web', n: 3 },
-    { id: 'comu', titulo: 'Comunicación.exe', servicio: 'Comunicación empresarial', n: 4 },
+    { id: 'web', titulo: 'Web.exe', servicio: 'Ecosistemas web', n: 4 },
+    { id: 'comu', titulo: 'OnDemand.exe', servicio: 'Departamento creativo on demand', n: 1 },
 ];
 const POSTS = ['simplicity-fiestas', 'portsaid-noviembre', 'dermaglos-bruma', 'allo'];
 
