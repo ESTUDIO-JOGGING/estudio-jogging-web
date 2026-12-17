@@ -1,8 +1,12 @@
-/* /links: la página de la bio de Instagram. Pensada para celular; en escritorio queda centrada. */
+/* /links: la página de la bio de Instagram. Pensada para celular; en escritorio queda centrada.
+   El fondo copia las pantallas del monitor y la notebook del hero: cielo claro, lomas rosadas, nubes y destellos. */
 .links {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     min-height: 100svh;
-    background: var(--azul);
-    color: var(--blanco-hueso);
+    background: linear-gradient(180deg, #e9eefb 0%, #f4f2f9 55%, #fbe9ec 100%);
+    color: var(--azul);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -10,6 +14,51 @@
     text-align: center;
 }
 
+/* ─── Fondo animado ─── */
+.links__fondo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+.links__lomas { position: absolute; left: 0; bottom: 0; width: 100%; height: 22svh; }
+
+.links__nube {
+    position: absolute;
+    left: 0;
+    fill: #fff;
+    stroke: #b9c9ee;
+    stroke-width: 1.5;
+    animation: links-nube linear infinite;
+}
+/* cada nube a su altura, tamaño y velocidad; el delay negativo hace que ya estén en pantalla al entrar */
+.links__nube--1 { top: 6%;  width: 70px; animation-duration: 60s; animation-delay: -12s; }
+.links__nube--2 { top: 30%; width: 46px; animation-duration: 80s; animation-delay: -50s; }
+.links__nube--3 { top: 55%; width: 58px; animation-duration: 70s; animation-delay: -30s; }
+.links__nube--4 { top: 74%; width: 40px; animation-duration: 95s; animation-delay: -70s; }
+
+@keyframes links-nube {
+    from { transform: translateX(-90px); }
+    to   { transform: translateX(calc(100vw + 20px)); }
+}
+
+.links__destello {
+    position: absolute;
+    width: 16px;
+    fill: #f7c948;
+    animation: links-destello 3.2s ease-in-out infinite;
+}
+.links__destello--1 { top: 16%; left: 12%; }
+.links__destello--2 { top: 24%; right: 10%; width: 12px; animation-delay: -1.1s; }
+.links__destello--3 { top: 62%; left: 6%;  width: 12px; fill: #fff; animation-delay: -2s; }
+.links__destello--4 { top: 70%; right: 7%; animation-delay: -0.5s; }
+
+@keyframes links-destello {
+    0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0deg); }
+    50%      { opacity: 1;   transform: scale(1) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .links__nube, .links__destello { animation: none; }
+}
+
+/* ─── Contenido ─── */
 .links__logo img { width: min(62vw, 260px); height: auto; display: block; }
 
 .links__lema {
@@ -27,12 +76,14 @@
     gap: 12px;
 }
 
+/* botones como los de las pantallas del hero */
 .links__btn {
     display: block;
     padding: 17px 24px;
     border-radius: 999px;
-    background: var(--blanco-hueso);
-    color: var(--color-dark);
+    background: #fff;
+    color: var(--azul);
+    border: 2px solid var(--azul);
     font-family: 'Nikkei Journal', sans-serif;
     font-weight: 800;
     font-size: 1.1rem;
@@ -42,12 +93,13 @@
 .links__btn:hover, .links__btn:focus-visible { transform: translateY(-3px) rotate(-1.5deg); }
 .links__btn:active { transform: scale(0.97); }
 
-/* el del brief: más grande y en rosa */
+/* el del brief: azul lleno y más grande */
 .links__btn--destacado {
-    background: var(--rosa);
-    color: var(--negro);
+    background: var(--azul);
+    color: #fff;
     font-size: 1.3rem;
     padding: 21px 24px;
+    box-shadow: 0 8px 20px rgb(0 112 220 / 0.25);
 }
 
 .links__secundarios {
@@ -59,5 +111,5 @@
     gap: 6px 18px;
     font-size: 0.95rem;
 }
-.links__secundarios a { color: inherit; opacity: 0.85; text-underline-offset: 3px; }
-.links__secundarios a:hover { opacity: 1; }
+.links__secundarios a { color: inherit; text-underline-offset: 3px; font-weight: 600; }
+.links__secundarios a:hover { opacity: 0.75; }

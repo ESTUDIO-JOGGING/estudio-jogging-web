@@ -26,8 +26,22 @@ export default function Links() {
 
     return (
         <main className="links">
+            {/* fondo como las pantallas del hero: cielo en degradé, lomas rosadas, nubes que pasan y destellos */}
+            <div className="links__fondo" aria-hidden="true">
+                {[1, 2, 3, 4].map((n) => (
+                    <svg key={n} className={`links__nube links__nube--${n}`} viewBox="0 0 64 36"><path d="M14 32a10 10 0 0 1-1-20 12 12 0 0 1 22-5 9 9 0 0 1 14 6 9.5 9.5 0 0 1 1 19Z" /></svg>
+                ))}
+                {[1, 2, 3, 4].map((n) => (
+                    <svg key={n} className={`links__destello links__destello--${n}`} viewBox="0 0 10 10"><path d="M5 0q.6 4.4 5 5-4.4.6-5 5-.6-4.4-5-5 4.4-.6 5-5Z" /></svg>
+                ))}
+                <svg className="links__lomas" viewBox="0 0 400 120" preserveAspectRatio="none">
+                    <path d="M0 60C80 20 150 30 220 55s120 20 180-10V120H0Z" fill="#fbd6dd" />
+                    <path d="M0 85c70-25 140-20 210 0s130 15 190-5V120H0Z" fill="#fce3d4" />
+                </svg>
+            </div>
+
             <a href="/?from=ig-links" className="links__logo" data-evento="logo">
-                <img src="/logo/Logo%20footer%20Jogging.svg" alt="Estudio Jogging" width="794" height="312" />
+                <img src="/logo/Logo%20Estudio%20Jogging.svg" alt="Estudio Jogging" width="794" height="337" />
             </a>
             <p className="links__lema">Tu departamento creativo on demand.<br />Branding / 3D / Contenido / Web.</p>
 
