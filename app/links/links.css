@@ -72,6 +72,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    margin-bottom: 6svh; /* sube un poco el bloque centrado */
 }
 
 /* botones como los de las pantallas del hero */
